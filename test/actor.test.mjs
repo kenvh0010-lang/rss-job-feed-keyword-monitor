@@ -48,6 +48,29 @@ test('parses RSS 2.0 and Atom XML, applies keyword filters, and deduplicates see
     assert.equal(r2.pushed.length, 0);
     assert.equal(parseFeedXml('<rss><channel><item><title>T</title><guid>1</guid></item></channel></rss>').length, 1);
     assert.equal(matchesKeywords({ title: 'Node Dev', summary: '' }, ['node'], []), true);
+
+    // Owner/free run with chargedCount === 0 and eventChargeLimitReached === false must NOT abort
+    const r3 = await runMonitor(
+      { feedUrls: ['https://jobs.test/rss.xml'] },
+      {
+        ...deps,
+        kvs: { getValue: async () => undefined, setValue: async () => {} },
+        pushData: async () => ({ chargedCount: 0, eventChargeLimitReached: false }),
+      }
+    );
+    assert.equal(r3.pushed.length, 2);
+
+    // PPE budget stop when eventChargeLimitReached === true
+    let count4 = 0;
+    const r4 = await runMonitor(
+      { feedUrls: ['https://jobs.test/rss.xml'] },
+      {
+        ...deps,
+        kvs: { getValue: async () => undefined, setValue: async () => {} },
+        pushData: async () => (++count4 > 1 ? { chargedCount: 0, eventChargeLimitReached: true } : { chargedCount: 1, eventChargeLimitReached: false }),
+      }
+    );
+    assert.equal(r4.pushed.length, 1);
   } finally {
     await new Promise((r) => srv.close(r));
   }

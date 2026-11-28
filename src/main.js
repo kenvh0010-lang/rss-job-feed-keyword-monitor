@@ -105,7 +105,13 @@ export async function runMonitor(rawInput, deps = {}) {
 
       const out = { feedUrl: g.url, domain: g.hostname, ...item, matchedAt: new Date().toISOString() };
       const cr = await pushData(out, EVENT_NAME);
-      if (cr && cr.chargedCount === 0) break;
+      const chargeLimitHit = Boolean(
+        cr && (
+          cr.eventChargeLimitReached === true ||
+          (!('eventChargeLimitReached' in cr) && 'chargedCount' in cr && cr.chargedCount === 0)
+        )
+      );
+      if (chargeLimitHit) break;
       pushed.push(out);
       pushedCount++;
     }
@@ -116,6 +122,7 @@ export async function runMonitor(rawInput, deps = {}) {
 
   const output = { pushedEvents: pushed.length, feeds: summaries };
   await setValue('OUTPUT', output);
+  console.log(JSON.stringify(output));
   return { output, pushed };
 }
 
