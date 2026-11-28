@@ -131,14 +131,17 @@ async function runCli() {
   await Actor.init();
   try {
     const input = await Actor.getInput();
-    const kvs = await Actor.openKeyValueStore('DEFAULT');
-    await runMonitor(input, {
+    const kvs = await Actor.openKeyValueStore();
+    const res = await runMonitor(input, {
       kvs,
       pushData: (item, ev) => Actor.pushData(item, ev),
       setValue: (k, v) => Actor.setValue(k, v),
     });
-  } finally {
+    Actor.log.info('Run summary', res.output);
     await Actor.exit();
+  } catch (err) {
+    Actor.log.error('Actor failed', { error: err?.message || String(err) });
+    await Actor.fail(err?.message || String(err));
   }
 }
 
