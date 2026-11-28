@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "rss-job-feed-keyword-monitor",
+  "title": "RSS Job and Feed Keyword Monitor",
+  "description": "Monitors public RSS 2.0 and Atom feeds for keyword matches and deduplicates previously seen entries.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "dockerfile": "../Dockerfile"
+}
