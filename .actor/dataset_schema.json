@@ -1,0 +1,81 @@
+{
+    "$schema":  "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification":  1,
+    "fields":  {
+                   "$schema":  "http://json-schema.org/draft-07/schema#",
+                   "type":  "object",
+                   "properties":  {
+                                      "link":  {
+                                                   "type":  "string",
+                                                   "title":  "Link"
+                                               },
+                                      "id":  {
+                                                 "type":  "string",
+                                                 "title":  "Item ID"
+                                             },
+                                      "title":  {
+                                                    "type":  "string",
+                                                    "title":  "Title"
+                                                },
+                                      "matchedAt":  {
+                                                        "type":  "string",
+                                                        "title":  "Matched At"
+                                                    },
+                                      "summary":  {
+                                                      "type":  "string",
+                                                      "title":  "Summary"
+                                                  },
+                                      "publishedAt":  {
+                                                          "type":  "string",
+                                                          "title":  "Published At"
+                                                      },
+                                      "domain":  {
+                                                     "type":  "string",
+                                                     "title":  "Domain"
+                                                 },
+                                      "feedUrl":  {
+                                                      "type":  "string",
+                                                      "title":  "Feed URL"
+                                                  }
+                                  }
+               },
+    "views":  {
+                  "overview":  {
+                                   "title":  "Overview",
+                                   "transformation":  {
+                                                          "fields":  [
+                                                                         "domain",
+                                                                         "title",
+                                                                         "link",
+                                                                         "publishedAt",
+                                                                         "matchedAt"
+                                                                     ]
+                                                      },
+                                   "display":  {
+                                                   "component":  "table",
+                                                   "properties":  {
+                                                                      "domain":  {
+                                                                                     "format":  "text",
+                                                                                     "label":  "Domain"
+                                                                                 },
+                                                                      "title":  {
+                                                                                    "format":  "text",
+                                                                                    "label":  "Title"
+                                                                                },
+                                                                      "link":  {
+                                                                                   "format":  "link",
+                                                                                   "label":  "Link"
+                                                                               },
+                                                                      "publishedAt":  {
+                                                                                          "format":  "text",
+                                                                                          "label":  "Published"
+                                                                                      },
+                                                                      "matchedAt":  {
+                                                                                        "format":  "text",
+                                                                                        "label":  "Matched At"
+                                                                                    }
+                                                                  }
+                                               }
+                               }
+              }
+}
