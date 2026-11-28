@@ -1,11 +1,17 @@
 {
-  "actorSpecification": 1,
-  "name": "rss-job-feed-keyword-monitor",
-  "title": "RSS Job and Feed Keyword Monitor",
-  "description": "Monitors public RSS 2.0 and Atom feeds for keyword matches and deduplicates previously seen entries.",
-  "version": "1.0",
-  "meta": {
-    "templateId": "js-empty"
-  },
-  "dockerfile": "../Dockerfile"
+    "$schema":  "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification":  1,
+    "name":  "rss-job-feed-keyword-monitor",
+    "title":  "RSS Job and Feed Keyword Monitor",
+    "description":  "Monitors public RSS 2.0 and Atom feeds for keyword matches and deduplicates previously seen entries.",
+    "version":  "1.0",
+    "meta":  {
+                 "templateId":  "js-empty"
+             },
+    "inputSchema":  "./input_schema.json",
+    "outputSchema":  "./output_schema.json",
+    "storages":  {
+                     "dataset":  "./dataset_schema.json"
+                 },
+    "dockerfile":  "../Dockerfile"
 }
